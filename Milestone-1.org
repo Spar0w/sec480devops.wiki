@@ -1,0 +1,123 @@
+ 
+* Milestone 1
+** ESXI Install on supermicro
+  * Using IPMI (basically IDRAC), you can configure a networked super
+    micro server.
+  * Browsing to the IP address in a web browser, you can begin to
+    configure the supermicro server, including forcing boot order
+  * In order to access the screen, you browse to *Remote Control* ->
+    *iKVM/HTML5* 
+  * Booting from an ESXI usb drive, you can install ESXI
+    * ESXI will prompt for a few things, but there is not that much
+      configuration
+    * Root Password: Apple123!
+  * Once ESXI is installed, it will boot and then fail to get DHCP
+  * Pressing F2 will let you configure the static IP and man
+  * After this is configured, you will need to reboot. Upon reboot,
+    you can access the management console at the IP given. This is
+    contingent on that NIC being configured.
+** ESXI Configuration
+*** Datastore
+    * Go to /Storage/ on the left Navigator. 
+    * Press /New Datastore/ 
+    * Create new VMFS datastore
+    * Select the disk that you want to use
+    * Use the whole partition (if you desire) and name it
+    * Finish up.
+ * In this, you can create directories and upload files. On datastore 2, you can make an ISOs 
+    directory to place your ISOs for future virtual machines
+    * This is done via clicking into your datastore -> /Datastore Browser/ -> /New Directory/
+    * This directory can be found in the filesystem at /vmfs/volumes/[DATASTORENAME]/[DIRNAME]
+*** Virtual Switch
+    * Go to /Networking/ on the left Navigator
+    * Go to /Virtual Switches/ and create a new vSwitch
+        * Name it and remove the uplink (will be handeled in VyOS)
+    * Go back to /Networking/ and go to /Port groups/
+        * /Add port group/ and create a port group.
+        * Name it and add it to a switch (probably the one we just made)
+    * Now browse to the Virtual Switch and see that it has a port group not attached to any physical adapter.
+*** New Virtual Machine
+    * Go to /Virtual Machines/ on the left Navigator
+    * Create a new Virtual Machine
+    * Name it and select the operating system
+        * Note here is that we make the compatibility /ESXI 7.0 virtual machine/. This way we can migrate VMs
+          around to different hosts without a problem theoretically
+    * Select the datastore you would like to install the machine to
+    * Configure the hardware to your machine
+        * Disks should be configured to be Thin for our purposes
+        * Make the network VM Network generically so that we can repurpose this machine later
+        * Set the CD to your ISO
+            * Make sure this is set to connect at boot 
+*** Enable SSH
+    * On the host page -> Actions -> Services -> Enable Secure Shell
+** VyOS firewall
+    * For our firewall, we will be using a VyOS firewall
+    * Create a Virtual Machine with 1 CPU, 1GB of RAM, 8GB disk, two network adapters, and the VyOS ISO
+    * Power it on
+        * To open the console in a new tab, right click on the box -> Console -> Open console in new tab
+    * Make everything generic during the install so that we can make linked clones in the future
+    * We'll want to enable dhcp as well
+        #+BEGIN_SRC
+        set int eth eth0 address dhcp
+        #+END_SRC
+      And enable SSH
+        #+BEGIN_SRC
+        set service ssh listen-address 0.0.0.0
+        #+END_SRC
+      commit and save.
+*** Repeat MAC address in Linked Clones Fix
+    * In VyOS, enter /configure/
+    * /show interfaces/ should result in two different devices' hw-ids which should be removed
+    #+BEGIN_SRC
+    delete interfaces ethernet eth0 hw-id
+    delete interfaces ethernet eth1 hw-id
+    commit
+    save
+    #+END_SRC
+*** Base Snapshot
+    * Once everything is configured, we can power off the machine so that we can create our clone
+    * /Edit Settings/ on our machine and remove the CD/ISO or change it back to /Host Device/
+    * Create a snapshot (right click on the machine and /Take Snapshot/)
+    * Name it /base/ and do not capture memory idealy
+*** Setting up our routing
+    * Once we have a snapshot made, we can make it work as our network firewall
+    * Power it on and check that it recieved an IP address
+    * Now we can remove that IP and set a static one
+    
+    ~del int eth eth0 address dhcp~
+    
+    ~set int eth eth0 address 192.168.X.X/XX~
+    
+    * Set the gateway
+    
+    ~set protocols static route 0.0.0.0/0 next-hop 192.168.7.250~
+    
+    * Set address for eth1 which is our internal LAN
+    
+    ~set int eth eth0 address 10.0.17.2/24~
+    
+    * Set DNS
+    
+    ~set system name-server 192.168.4.5~
+    
+    ~set system name-server 192.168.4.4~
+    
+    * Set DNS forwarding
+    
+    ~set service dns forwarding listen-address 10.0.17.2~
+    
+    ~set service dns forwarding allow-from 10.0.17.0/24~
+    
+    ~set service dns forwarding system~
+    
+    * NAT
+    
+    ~set nat source rule 10 source address 10.0.17.0/24~
+    
+    ~set nat source rule 10 outbound-interface eth0~
+    
+    ~set nat source rule 10 translate address masquerade~
+    
+    * Set Hostname
+    
+    ~set host-name 480-fw~
