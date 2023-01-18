@@ -1,5 +1,3 @@
- 
-* Milestone 1
 ** ESXI Install on supermicro
   * Using IPMI (basically IDRAC), you can configure a networked super
     micro server.
