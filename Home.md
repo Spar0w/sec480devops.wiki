@@ -1,1 +1,1 @@
-Welcome to the sec480devops wiki!
+## Sec 480 Tech Journal Homepage
