@@ -119,3 +119,17 @@
     * Set Hostname
     
     ~set host-name 480-fw~
+    
+    
+    
+** Xubuntu
+    * Create a new Virtual Machine with 2 CPUs, 3GB RAM, 32GB disk
+    * Install with generic user
+    * Once installed, we can run a script that will fix duplicate MAC addresses in future cloning
+        * The script can be found here: https://github.com/gmcyber/rangecontrol/blob/main/src/scripts/base-vms/
+        * Run the above script as root
+    * Clean up the directory it was run in and shut down the machine.
+    * Remove CD/ROM and take a snapshot
+    * Put the machine on 480-Wan and power it back on
+    * Make a new named user and login as that user
+    * Now this xubuntu box is both a working wan box containing a snapshot that we can use for future clones
