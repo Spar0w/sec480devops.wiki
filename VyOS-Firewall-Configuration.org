@@ -1,0 +1,71 @@
+** VyOS firewall
+    * For our firewall, we will be using a VyOS firewall
+    * Create a Virtual Machine with 1 CPU, 1GB of RAM, 8GB disk, two network adapters, and the VyOS ISO
+    * Power it on
+        * To open the console in a new tab, right click on the box -> Console -> Open console in new tab
+    * Make everything generic during the install so that we can make linked clones in the future
+    * We'll want to enable dhcp as well
+        #+BEGIN_SRC
+        set int eth eth0 address dhcp
+        #+END_SRC
+      And enable SSH
+        #+BEGIN_SRC
+        set service ssh listen-address 0.0.0.0
+        #+END_SRC
+      commit and save.
+*** Repeat MAC address in Linked Clones Fix
+    * In VyOS, enter /configure/
+    * /show interfaces/ should result in two different devices' hw-ids which should be removed
+    #+BEGIN_SRC
+    delete interfaces ethernet eth0 hw-id
+    delete interfaces ethernet eth1 hw-id
+    commit
+    save
+    #+END_SRC
+*** Base Snapshot
+    * Once everything is configured, we can power off the machine so that we can create our clone
+    * /Edit Settings/ on our machine and remove the CD/ISO or change it back to /Host Device/
+    * Create a snapshot (right click on the machine and /Take Snapshot/)
+    * Name it /base/ and do not capture memory idealy
+*** Setting up our routing
+    * Once we have a snapshot made, we can make it work as our network firewall
+    * Power it on and check that it recieved an IP address
+    * Now we can remove that IP and set a static one
+    
+    ~del int eth eth0 address dhcp~
+    
+    ~set int eth eth0 address 192.168.X.X/XX~
+    
+    * Set the gateway
+    
+    ~set protocols static route 0.0.0.0/0 next-hop 192.168.7.250~
+    
+    * Set address for eth1 which is our internal LAN
+    
+    ~set int eth eth0 address 10.0.17.2/24~
+    
+    * Set DNS
+    
+    ~set system name-server 192.168.4.5~
+    
+    ~set system name-server 192.168.4.4~
+    
+    * Set DNS forwarding
+    
+    ~set service dns forwarding listen-address 10.0.17.2~
+    
+    ~set service dns forwarding allow-from 10.0.17.0/24~
+    
+    ~set service dns forwarding system~
+    
+    * NAT
+    
+    ~set nat source rule 10 source address 10.0.17.0/24~
+    
+    ~set nat source rule 10 outbound-interface eth0~
+    
+    ~set nat source rule 10 translate address masquerade~
+    
+    * Set Hostname
+    
+    ~set host-name 480-fw~
