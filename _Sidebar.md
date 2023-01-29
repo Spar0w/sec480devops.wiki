@@ -24,7 +24,7 @@
 
   [DHCP Configuration via SSH](https://github.com/Spar0w/sec480devops/wiki/DHCP-Configuration-via-SSH)
 
-### Milestone 3
+### [Milestone 3](https://github.com/Spar0w/sec480devops/wiki/Milestone-3)
   [VCenter Install: Stage 1](https://github.com/Spar0w/sec480devops/wiki/VCenter-Install:-Stage-1)
 
   [VCenter Install: Stage 2](https://github.com/Spar0w/sec480devops/wiki/VCenter-Install:-Stage-2)
