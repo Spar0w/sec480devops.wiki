@@ -9,17 +9,17 @@
 
 ### Milestone 2
 
-  [https://github.com/Spar0w/sec480devops/wiki/Prepare-for-SysPrep]
+  (Prepare for SysPrep)[https://github.com/Spar0w/sec480devops/wiki/Prepare-for-SysPrep]
 
 
-  [https://github.com/Spar0w/sec480devops/wiki/SysPrep]
+  (SysPrep)[https://github.com/Spar0w/sec480devops/wiki/SysPrep]
 
-  [https://github.com/Spar0w/sec480devops/wiki/Post-Snapshot-Config]
+  (Post Snapshot Config)[https://github.com/Spar0w/sec480devops/wiki/Post-Snapshot-Config]
 
-  [https://github.com/Spar0w/sec480devops/wiki/Forest-Configuration-via-SSH]
+  (Forest Configuration via SSH)[https://github.com/Spar0w/sec480devops/wiki/Forest-Configuration-via-SSH]
 
-  [https://github.com/Spar0w/sec480devops/wiki/DNS-Configuration-via-SSH]
+  (DNS Configuration via SSH)[https://github.com/Spar0w/sec480devops/wiki/DNS-Configuration-via-SSH]
 
-  [https://github.com/Spar0w/sec480devops/wiki/Enable-Remote-Desktop-via-Powershell]
+  (Enable Remote Desktop via Powershell)[https://github.com/Spar0w/sec480devops/wiki/Enable-Remote-Desktop-via-Powershell]
 
-  [https://github.com/Spar0w/sec480devops/wiki/DHCP-Configuration-via-SSH]
+  (DHCP Configuration via SSH)[https://github.com/Spar0w/sec480devops/wiki/DHCP-Configuration-via-SSH]
