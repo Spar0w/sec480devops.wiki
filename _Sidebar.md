@@ -23,3 +23,10 @@
   [Enable Remote Desktop via Powershell](https://github.com/Spar0w/sec480devops/wiki/Enable-Remote-Desktop-via-Powershell)
 
   [DHCP Configuration via SSH](https://github.com/Spar0w/sec480devops/wiki/DHCP-Configuration-via-SSH)
+
+### Milestone 3
+  [VCenter Install: Stage 1](https://github.com/Spar0w/sec480devops/wiki/VCenter-Install:-Stage-1)
+
+  [VCenter Install: Stage 2](https://github.com/Spar0w/sec480devops/wiki/VCenter-Install:-Stage-2)
+
+  [Connecting an ESXI Server](https://github.com/Spar0w/sec480devops/wiki/Connecting-an-ESXI-Server)
