@@ -1,0 +1,36 @@
+*** DHCP Configuration via SSH
+ * First we'll want to install the DHCP Role to the server
+
+    #+BEGIN_SRC powershell
+        Install-WindowsFeature DHCP -IncludeManagementTools
+    #+END_SRC
+
+ * Next, we'll create a security group
+  
+    #+BEGIN_SRC powershell
+    netsh dhcp add securitygroups
+    Restart-Service dhcpserver
+    #+END_SRC
+    
+ * Then we'll create a scope for DHCP
+  
+    #+BEGIN_SRC powershell
+     Add-DHCPServerv4Scope -Name “Scope” -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0 -State Active
+    #+END_SRC
+    
+ * Allow the DHCP server to operate in the domain
+   
+    #+BEGIN_SRC powershell
+    Set-DHCPServerv4OptionValue -ScopeID 10.0.17.0 -DnsDomain sam.local -DnsServer 10.0.17.4 -Router 10.0.17.2
+    #+END_SRC
+    
+ * Add the DHCP server to the DC
+   
+    #+BEGIN_SRC powershell
+    Add-DhcpServerInDC -DnsName sam.local -IpAddress 10.0.17.4
+    #+END_SRC
+    
+ * Restart the DHCP server
+     #+BEGIN_SRC powershell
+     Restart-Service dhcpserver
+     #+END_SRC
