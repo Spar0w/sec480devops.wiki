@@ -1,7 +1,7 @@
 *** SysPrep
     * Download the system prep script from the GMCyber Github
         * Copy paste is disabled unfortunetly so we can download and install it via powershell
-        * Link: [[https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/windows/windows-prep.ps1[windows-prep.ps1]]
+        * Link: [[https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/windows/windows-prep.ps1][windows-prep.ps1]]
      * Edit the script to uncomment the New-LocalUser command and the two lines above it
      * Comment out the last two lines which would set the machine to high performance
         * Not needed for a server, but might be for a workstation
