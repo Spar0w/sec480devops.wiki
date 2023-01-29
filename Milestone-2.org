@@ -61,9 +61,12 @@
         
     * Set a domain admin user
     
-    #+BEGIN_SRC powershell
+     #+BEGIN_SRC powershell
         New-ADUser -Name sam-adm -AccountPassword(Read-Host -AsSecureString AccountPassword)`
         | Enable-ADAccount
+        
+        #Give them Domain Admin
+        Add-ADGroupMember -Identity "Domain Admins" -Members sam-adm
     #+END_SRC
     
 *** DNS Configuration via SSH
