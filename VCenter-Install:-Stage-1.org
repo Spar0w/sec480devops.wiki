@@ -1,0 +1,10 @@
+** Stage 1
+    * Mount the VMware VCSA ISO to the xubuntu machine via ESXI
+    * ~cd~ to ~/media/sam/VMware VCSA/vcsa-ui-installer/lin64~ and run ~./installer~
+    * Click /Install/ > /Next/ > Accept Terms
+    * Enter the IP address of the ESXI host and your creds for said box
+    * Set up the VM name and set a strong root password
+    * Stick with Defaults 
+    * Enable Thin Disk Mode
+    * Set up Network settings
+    * Deploy vCenter Stage 1
