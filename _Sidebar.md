@@ -12,7 +12,7 @@
   [Prepare for SysPrep](https://github.com/Spar0w/sec480devops/wiki/Prepare-for-SysPrep)
 
 
-  [SysPrep][https://github.com/Spar0w/sec480devops/wiki/SysPrep]
+  [SysPrep](https://github.com/Spar0w/sec480devops/wiki/SysPrep)
 
   [Post Snapshot Config](https://github.com/Spar0w/sec480devops/wiki/Post-Snapshot-Config)
 
