@@ -1,0 +1,136 @@
+* Milestone 2
+** Windows AD
+*** Prepare for SysPrep
+    * Create a new Windows Server VM
+        * Thin provisioned
+        * on the VM network
+    * Install Windows normally on the VM
+    * Upon reboot, enter /audit mode/ instead of entering a password
+        * Ctrl Shift F3
+    * Audit mode will allow us to boot without a password or other services
+    * Using `sconfig` on the command line, we'll sysprep our machine
+        * Run `sconfig` and enter the menu
+        * Set updates to Manual
+        * Set Date and Time
+        * Download and install (A)ll updates
+            * Will take a while!
+        * Once this is done, we can install VMware tools on the machine.
+            * Right click on the machine on the left > Guest OS > Install VMWare Tools
+            * On the VM, go to File Explorer, go to the DVD drive, and run the `setup` exe. 
+            * Reboot the machine
+*** SysPrep
+    * Download the system prep script from the GMCyber Github
+        * Copy paste is disabled unfortunetly so we can download and install it via powershell
+        * Link: https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/windows/windows-prep.ps1
+     * Edit the script to uncomment the New-LocalUser command and the two lines above it
+     * Comment out the last two lines which would set the machine to high performance
+        * Not needed for a server, but might be for a workstation
+     * Run `Unblock-File .\wp.ps1` to unblock the file so it can run
+     * Set the execution policy with `Set-ExecutionPolicy RemoteSigned`
+     * Run the script. This will take care of sysprepping the machine too
+        * Will need to set the password to a strong one so that there are no issues promoting the machien to a DC
+     * The script will fail either because SysPrep is already running or the XML file is botched. We'll reboot anyways
+     * Close the SysPrep program and open up the script
+     * Copy and run line 13 of the script. This will run SysPrep itself without running the rest of the script
+     * The script will turn the machine off once it is done. 
+     * When the machine is off, we can remove the CDROM, take a snapshot calling it base
+*** Post Snapshot Config
+    * Power the machine on and change the network to 480-WAN
+    * *TIP*: You can send a CTRL ALT DELETE by going to Actions > Guest OS Send Keys > Ctrl Alt Delete
+    * Change the Administrator password as requested by the OS
+    * Change the IP address and other network settings
+    * Change the Hostname
+*** Forest Configuration via SSH    
+    * From here, we'll use our Xubuntu machine to configure our forest
+    * ssh using the Administrator account so that we can execute the following commands
+    * First, install `AD-Domain-Services`:
+    
+    #+BEGIN_SRC powershell
+        Add-WindowsFeature AD-Domain-Services
+    #+END_SRC
+    
+    * Install a Forest with DNS:
+    
+    #+BEGIN_SRC powershell
+        Install-ADDSForest -DomainName sam.local -InstallDNS
+    #+END_SRC
+    
+         The above command will prompt for a password and warn you that the machine will reboot
+         
+         The machine will also take a little bit to reboot
+        
+    * Set a domain admin user
+    
+    #+BEGIN_SRC powershell
+        New-ADUser -Name sam-adm -AccountPassword(Read-Host -AsSecureString AccountPassword)`
+        | Enable-ADAccount
+    #+END_SRC
+    
+*** DNS Configuration via SSH
+    * Add a network ID and file entry for the primary zone (created during forest install)
+    
+    #+BEGIN_SRC powershell
+         Add-DnsServerPrimaryZone -NetworkID 10.0.17.0/24 -ZoneFile “10.0.17.4.in-addr.arpa.dns”
+    #+END_SRC
+    
+    * Add an A record
+    
+    #+BEGIN_SRC powershell
+        Add-DnsServerResourceRecordA -Name "NAME" -ZoneName "ZONE" -AllowUpdateAny -IPv4Address "IPADDR" 
+    #+END_SRC
+    
+    * Add a PTR record
+    
+    #+BEGIN_SRC powershell
+         Add-DnsServerResourceRecordPtr -Name "LASTOCTET" -ZoneName "17.0.10.in-addr.arpa" -AllowUpdateAny -PtrDomainName "DOMAIN"
+    #+END_SRC
+    
+    * Removing a Record
+    
+    #+BEGIN_SRC powershell
+         #This will remove a PTR record for 10.0.17.3 that points to "vcenter.sam.local"
+         Remove-DnsServerResourceRecord -ZoneName "17.0.10.in-addr.arpa" -RRType "PTR" -Name "3" -RecordData "vcenter.sam.local"
+    #+END_SRC
+*** Enable Remote Desktop via Powershell
+   #+BEGIN_SRC powershell
+        #Enable RDP
+        Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server'-name "fDenyTSConnections" -Value 0
+        #Allow it through the firewall
+        Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
+   #+END_SRC
+*** DHCP Configuration via SSH
+ * First we'll want to install the DHCP Role to the server
+
+    #+BEGIN_SRC powershell
+        Install-WindowsFeature DHCP -IncludeManagementTools
+    #+END_SRC
+
+  * Next, we'll create a security group
+  
+    #+BEGIN_SRC powershell
+    netsh dhcp add securitygroups
+    Restart-Service dhcpserver
+    #+END_SRC
+    
+  * Then we'll create a scope for DHCP
+  
+    #+BEGIN_SRC powershell
+     Add-DHCPServerv4Scope -Name “Scope” -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0 -State Active
+    #+END_SRC
+    
+  * Allow the DHCP server to operate in the domain
+   
+    #+BEGIN_SRC powershell
+    Set-DHCPServerv4OptionValue -ScopeID 10.0.17.0 -DnsDomain sam.local -DnsServer 10.0.17.4 -Router 10.0.17.2
+    #+END_SRC
+    
+  * Add the DHCP server to the DC
+   
+    #+BEGIN_SRC powershell
+    Add-DhcpServerInDC -DnsName sam.local -IpAddress 10.0.17.4
+    #+END_SRC
+    
+  * Restart the DHCP server
+     #+BEGIN_SRC powershell
+     Restart-Service dhcpserver
+     #+END_SRC
