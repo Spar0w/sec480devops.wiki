@@ -5,8 +5,8 @@
      * Edit the script to uncomment the New-LocalUser command and the two lines above it
      * Comment out the last two lines which would set the machine to high performance
         * Not needed for a server, but might be for a workstation
-     * Run `Unblock-File .\wp.ps1` to unblock the file so it can run
-     * Set the execution policy with `Set-ExecutionPolicy RemoteSigned`
+     * Run ~Unblock-File .\wp.ps1~ to unblock the file so it can run
+     * Set the execution policy with ~Set-ExecutionPolicy RemoteSigned~
      * Run the script. This will take care of sysprepping the machine too
         * Will need to set the password to a strong one so that there are no issues promoting the machien to a DC
      * The script will fail either because SysPrep is already running or the XML file is botched. We'll reboot anyways
