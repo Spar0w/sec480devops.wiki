@@ -1,7 +1,7 @@
 *** Forest Configuration via SSH    
     * From here, we'll use our Xubuntu machine to configure our forest
     * ssh using the Administrator account so that we can execute the following commands
-    * First, install `AD-Domain-Services`:
+    * First, install ~AD-Domain-Services~:
     
     #+BEGIN_SRC powershell
         Add-WindowsFeature AD-Domain-Services
