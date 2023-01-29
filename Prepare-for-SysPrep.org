@@ -6,13 +6,13 @@
     * Upon reboot, enter /audit mode/ instead of entering a password
         * Ctrl Shift F3
     * Audit mode will allow us to boot without a password or other services
-    * Using `sconfig` on the command line, we'll sysprep our machine
-        * Run `sconfig` and enter the menu
+    * Using ~sconfig~ on the command line, we'll sysprep our machine
+        * Run ~sconfig~ and enter the menu
         * Set updates to Manual
         * Set Date and Time
         * Download and install (A)ll updates
             * Will take a while!
         * Once this is done, we can install VMware tools on the machine.
             * Right click on the machine on the left > Guest OS > Install VMWare Tools
-            * On the VM, go to File Explorer, go to the DVD drive, and run the `setup` exe. 
+            * On the VM, go to File Explorer, go to the DVD drive, and run the ~setup~ exe. 
             * Reboot the machine
