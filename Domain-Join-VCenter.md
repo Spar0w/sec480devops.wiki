@@ -15,7 +15,7 @@ openssl s_client --connect dc1.sam.local:636 -showcerts
 * Add a new *Identity Source* 
 	* User Active Directory Over LDAP
 	* Fill in Details like so:
-	  ![[Pasted image 20230205103226.png]]
+	  [[https://github.com/Spar0w/sec480devops/blob/main/Pasted%20image%2020230205103226.png]]
 
 * When this is done, we can add permissions to our *vcenterldap* user that we just made
 * Under *Single Sign On*, we can go to *Users and Groups*, *Groups* and then *Administrators*
