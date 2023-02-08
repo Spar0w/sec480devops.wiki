@@ -30,3 +30,15 @@
   [VCenter Install: Stage 2](https://github.com/Spar0w/sec480devops/wiki/VCenter-Install:-Stage-2)
 
   [Connecting an ESXI Server](https://github.com/Spar0w/sec480devops/wiki/Connecting-an-ESXI-Server)
+
+### Milestone 4
+
+  [LDAPS on Windows Server](https://github.com/Spar0w/sec480devops/wiki/LDAPS-on-Windows-Server)
+
+  [Domain Join VCenter](https://github.com/Spar0w/sec480devops/wiki/Domain-Join-VCenter)
+
+  [PowerCLI Setup](https://github.com/Spar0w/sec480devops/wiki/PowerCLI-Setup)
+
+  [Extracting VM Base Snapshots](https://github.com/Spar0w/sec480devops/wiki/Extracting-VM-Base-Snapshots)
+
+  [Ubuntu Linked Clone Base](https://github.com/Spar0w/sec480devops/wiki/Ubuntu-Linked-Clone-Base)
