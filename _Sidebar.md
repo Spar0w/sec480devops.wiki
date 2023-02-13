@@ -43,6 +43,6 @@
 
   [Ubuntu Linked Clone Base](https://github.com/Spar0w/sec480devops/wiki/Ubuntu-Linked-Clone-Base)
 
-### [Milestone 5]
+### Milestone 5
 
   [Create a Powershell Module](https://github.com/Spar0w/sec480devops/wiki/Creating-a-Powershell-Module)
